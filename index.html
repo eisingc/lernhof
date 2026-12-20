@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernhof – Lernspiele für die Grundschule</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%232b62a8'/%3E%3Cpath d='M2 1h1v5h3v1H2z' fill='%23ffc940'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="hof">
+<h1 class="sr">Lernhof – Lernspiele für die Grundschule</h1>
+<canvas id="hof" aria-hidden="true"></canvas>
+<nav aria-label="Fächer">
+<button type="button" data-ort="mathe"><span>Mathe</span></button>
+<button type="button" data-ort="englisch"><span>Englisch</span></button>
+<button type="button" data-ort="deutsch"><span>Deutsch</span></button>
+</nav>
+<button type="button" id="ruhe">Bewegung anhalten</button>
+</header>
+<main>
+<p class="los">Lernspiele für die Grundschule. Tippe auf ein Haus und leg los!</p>
+<div id="faecher"></div>
+</main>
+<footer><div><a href="lehrkraefte.html">Für Lehrkräfte</a><a href="datenschutz.html">Datenschutz</a></div></footer>
+<script src="module.js"></script>
+<script src="pixel/gfx.js"></script>
+<script src="pixel/seite.js"></script>
+<script src="pixel/hof.js"></script>
+</body>
+</html>
