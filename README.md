@@ -6,6 +6,8 @@ Lernspiele für die Grundschule als statische Website (GitHub Pages). Keine Anme
 |---|---|
 | `index.html` | Startseite mit Pixelart-Schulhof |
 | `malora/` | „Malora – Das Land der Felder“, kleines Einmaleins, Klasse 2 bis 6 |
+| `geisterlinie/2-4/` | „Geisterlinie U0“, Textaufgaben, Klasse 2 bis 4 |
+| `geisterlinie/5-6/` | „Geisterlinie U0“, Textaufgaben, Klasse 5 und 6 |
 | `lehrkraefte.html` | direkte Links je Klassenstufe, Hinweise zum Einsatz |
 | `datenschutz.html` | Datenschutzhinweise |
 | `module.js` | Liste aller Module |
@@ -25,5 +27,5 @@ Alle Seiten tragen `noindex`. Eine `robots.txt` fehlt absichtlich: Sie würde Su
 
 ## Hinweise zur Wartung
 
-- `malora/index.html` ist eine gebaute Datei mit Skript-Prüfsumme. Nicht von Hand ändern, sondern neu bauen und ersetzen.
+- `malora/index.html` und beide `geisterlinie/…/index.html` sind gebaute Dateien mit Skript-Prüfsumme. Nicht von Hand ändern, sondern neu bauen und ersetzen.
 - Vorschau von Tages- und Jahreszeit: `index.html?zeit=21&monat=7`.
