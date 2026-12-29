@@ -1,4 +1,4 @@
-# Beim Jungen Bär
+# Beim Jungen Bären
 
 Lernspiele für die Grundschule als statische Website (GitHub Pages). Keine Anmeldung, keine Namen, keine fremden Server.
 
