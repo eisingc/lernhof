@@ -5,30 +5,33 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lernhof – Lernspiele für die Grundschule</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%232b62a8'/%3E%3Cpath d='M2 1h1v5h3v1H2z' fill='%23ffc940'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Beim Jungen Bär – Lernspiele für die Grundschule</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h2v1h4V1h2v3h-1v4H2V4H1z' fill='%238a5a34'/%3E%3Cpath d='M3 4h1v1H3zM6 4h1v1H6zM4 7h2v1H4z' fill='%2322202a'/%3E%3Cpath d='M4 5h2v2H4z' fill='%23e2c39a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="stil.css">
+<script src="pixel/thema.js"></script>
+<script src="module.js" defer></script>
+<script src="pixel/seite.js" defer></script>
+<script src="pixel/gfx.js" defer></script>
+<script src="pixel/szene.js" defer></script>
+<script src="laden.js" defer></script>
 </head>
-<body>
-<header class="hof">
-<h1 class="sr">Lernhof – Lernspiele für die Grundschule</h1>
-<canvas id="hof" aria-hidden="true"></canvas>
-<nav aria-label="Fächer">
-<button type="button" data-ort="mathe"><span>Mathe</span></button>
-<button type="button" data-ort="englisch"><span>Englisch</span></button>
-<button type="button" data-ort="deutsch"><span>Deutsch</span></button>
-</nav>
-<button type="button" id="ruhe">Bewegung anhalten</button>
+<body class="start">
+<canvas id="szene" aria-hidden="true"></canvas>
+<header class="titel rahmen">
+<h1><span class="sr">Beim Jungen Bär</span><canvas id="titel" width="133" height="20" aria-hidden="true"></canvas></h1>
+<p>Lernspiele für die Grundschule</p>
 </header>
-<main>
-<p class="los">Lernspiele für die Grundschule. Tippe auf ein Haus und leg los!</p>
-<div id="faecher"></div>
-</main>
-<footer><div><a href="lehrkraefte.html">Für Lehrkräfte</a><a href="datenschutz.html">Datenschutz</a></div></footer>
-<script src="module.js"></script>
-<script src="pixel/gfx.js"></script>
-<script src="pixel/seite.js"></script>
-<script src="pixel/hof.js"></script>
+<div class="schalter">
+<button type="button" id="design" class="rahmen" aria-label="Dunkles Design" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="mond" d="M4 1h3v1H6v1H5v4h1v1h1v1h3V8h1v2h-1v1H4v-1H3V9H2V8H1V4h1V3h1V2h1z"/><path class="sonne" d="M4 3h4v1h1v4H8v1H4V8H3V4h1zM5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM1 1h2v2H1zM9 1h2v2H9zM1 9h2v2H1zM9 9h2v2H9z"/></svg></button>
+<button type="button" id="ruhe" class="rahmen" aria-label="Bewegung anhalten"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="halt" d="M3 2h2v8H3zM7 2h2v8H7z"/><path class="los" d="M3 1h2v1h2v1h2v1h1v1h1v2h-1v1H9v1H7v1H5v1H3z"/></svg></button>
+</div>
+<button type="button" id="baer" aria-label="Der Junge Bär aus Stein"></button>
+<button type="button" id="eingang" hidden aria-label="Geheimer Eingang zur Geisterlinie U0"></button>
+<p id="blase" role="status" hidden></p>
+<div id="horizont" aria-hidden="true"></div>
+<main id="faecher"></main>
+<footer><a href="lehrkraefte.html">Für Lehrkräfte</a><a href="datenschutz.html">Datenschutz</a></footer>
 </body>
 </html>
