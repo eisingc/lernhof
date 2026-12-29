@@ -1,5 +1,5 @@
 /* Alle Lernmodule der Seite. Neues Modul = neuer Eintrag (Anleitung im README).
-   fach: "mathe" | "deutsch" | "englisch"; bild: Name einer Szene in pixel/hof.js */
+   fach: "mathe" | "deutsch" | "englisch"; bild: Name eines Zeichens in pixel/szene.js */
 const MODULE=[
   {fach:"mathe",name:"Malora – Das Land der Felder",link:"malora/",bild:"malora",
    text:"Das Grau hat die Felder von Malora verschluckt. Bring mit deinem Einmaleins das Licht zurück!",
