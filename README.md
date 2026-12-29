@@ -12,6 +12,8 @@ Lernspiele für die Grundschule als statische Website (GitHub Pages). Keine Anme
 | `datenschutz.html` | Datenschutzhinweise |
 | `module.js` | Liste aller Module |
 | `pixel/` | Pixelart und Seitenaufbau |
+| `sw.js`, `laden.js` | halten Seiten und Module auf dem Gerät vor (Service Worker) |
+| `werkzeuge/schnell.mjs` | beschleunigt gebaute Module nach dem Austauschen |
 
 ## Neues Modul aufnehmen
 
@@ -28,4 +30,7 @@ Alle Seiten tragen `noindex`. Eine `robots.txt` fehlt absichtlich: Sie würde Su
 ## Hinweise zur Wartung
 
 - `malora/index.html` und beide `geisterlinie/…/index.html` sind gebaute Dateien mit Skript-Prüfsumme. Nicht von Hand ändern, sondern neu bauen und ersetzen.
+- Nach jedem Ersetzen `node werkzeuge/schnell.mjs` ausführen. Das Skript zeigt die Knöpfe vor dem ersten Bild, verkürzt die Blende, meldet das Vorhalten an und berechnet die Prüfsumme neu. Meldet es eine nicht gefundene Stelle, hat sich der Bau geändert und die Liste im Skript muss angepasst werden.
+- Jede Seite kommt beim Wiederaufruf aus dem Gerätespeicher und wird im Hintergrund erneuert. Eine Änderung ist deshalb erst beim übernächsten Aufruf zu sehen, sofort mit Umschalt und Neuladen.
+- Ziel: Knöpfe und Links in unter 500 ms bedienbar (Handy, 4G, Erstaufruf).
 - Vorschau von Tages- und Jahreszeit: `index.html?zeit=21&monat=7`.

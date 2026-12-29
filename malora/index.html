@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sxvIm6PNT/1UP3kOER19jbTmfdaGh0FjlDxzXrrscng='; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P4HnTuw+GqOGqzQ74MkLmA1Dam7dwbWEfnUathbo7MA='; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Malora – Das Land der Felder</title>
@@ -878,10 +878,11 @@ function create(r){ S=neu(); S.av=Object.assign({},AVT); S.open=r; S.reg=r; SLOT
 function dias(done){ const t=$("title"); let i=0,tm=0; const sh=()=>{ if(i>=GAME.intro.length) return done(); t.innerHTML='<div class="win twin" style="margin-bottom:8vh"><p style="font-size:1.3rem;line-height:1.5;min-height:4.6em">'+esc(GAME.intro[i])+'</p><div class="row" style="justify-content:center"><button type="button" class="btn dark" id="dS">Überspringen</button><button type="button" class="btn gold" id="dN">Weiter</button></div></div>'; $("dN").onclick=()=>{ i++; sh(); }; $("dS").onclick=done; $("dN").focus(); announce(GAME.intro[i]); }; sh(); }
 function begin(from){ $("title").hidden=true; setMode("map"); enter(S.reg,from); save(); }
 $("hMenu").onclick=()=>openMenu("buch"); $("hTafel").onclick=()=>openMenu("tafel");
-resize(); title(); requestAnimationFrame(frame);
+resize(); title(); /* erst die Knöpfe zeigen, dann das Bild */ requestAnimationFrame(()=>setTimeout(()=>requestAnimationFrame(frame)));
 /* Prüfhaken für scripts/rpg_test.py (liest und steuert nur den lokalen Stand) */
 window.__RPG={GAME,walkTo,scr:(x,y)=>{ const d=cv.width/innerWidth; return [((x+.5)*TS-cam.x)*SC/d,((y+.5)*TS-cam.y)*SC/d]; },next:()=>go(),ITEMS,ITEM,get S(){return S;},get T(){return T;},get MODE(){return MODE;},get MG(){return MG;},P,encode,decode,clean,enter,meet,bossRun,bossTasks,pickItems,award,lv,lit,share,openMenu,openMini,closeMini,submit,choose,talkBoss,talkQuest,talkNpc,openFund,feast,blocked,bfsAll,buildMap,hud,title,save,diagMal,weg,person,grauling,fast:v=>{TESTFAST=v;},get FOES(){return FOES;},get NPC(){return NPC;},dlgNext(){ const b=$("dlg").querySelector(".gold"); if(b) b.click(); },create:(r)=>create(r),begin,setS(x){ S=x; }};
 
+/* Vorhalten auf dem Gerät */ if("serviceWorker" in navigator) addEventListener("load",()=>setTimeout(()=>navigator.serviceWorker.register("../sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage([location.href])).catch(()=>{}),1500));
 })();
 </script>
 </body>
