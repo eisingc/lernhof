@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dChEwd8cpyUUbLUQR6Wwpth2bkHt9zXWuJ+tpljdtiU='; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bVlFc81dfntMfLPpcIMvP4K04U4KbDOrtiyj+b2Y0GQ='; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#12142b">
 <title>Geisterlinie U0: Textaufgaben mit Zahlen im Kiez</title>
@@ -645,7 +645,7 @@ function zeigen(){ const ruhig=RM(); if(GL){ const gl=GL; gl.viewport(0,0,VW,VH)
 function fxNeu(o){ Object.assign(FX,{cam:[0,0],grau:0,amb:[1,1,1],nebel:0,nfarbe:[.6,.66,.78],welle:1,strahl:0,vig:.35,licht:[]},o||{}); }
 /* Blende zwischen Szenen */
 let BL=null; function blende(mitte){ if(RM()){ mitte(); return; } BL={t:0,mitte}; }
-function blendeTick(dt){ if(!BL) return; BL.t+=dt*2.4; if(BL.t>=1&&BL.mitte){ const m=BL.mitte; BL.mitte=null; m(); } FX.blende=BL.t<1?1.1-BL.t*1.12:(BL.t-1.08)*1.1; if(BL.t>=2.1){ BL=null; FX.blende=2; } }
+function blendeTick(dt){ if(!BL) return; BL.t+=dt*(BL.mitte?4:2.4); if(BL.t>=1&&BL.mitte){ const m=BL.mitte; BL.mitte=null; m(); } FX.blende=BL.t<1?1.1-BL.t*1.12:(BL.t-1.08)*1.1; if(BL.t>=2.1){ BL=null; FX.blende=2; } }
 /* Leuchtmaske: hell gezeichnete Teile leuchten auch nachts */
 function leucht(x,y,w,h){ px(mg,x,y,w,h,"#00ff00"); }
 /* Teilchen */
@@ -1221,10 +1221,11 @@ function eingaben(){ const b=$("bild"); let zieht=0; b.addEventListener("pointer
 /* Schleife; bei langsamen Geräten werden Nebel und Leuchten von selbst abgeschaltet */
 let _t=0,_lang=0,_nr=0; function bildFolge(t){ requestAnimationFrame(bildFolge); const dt=Math.min(.05,(t-_t)/1000||.016); if(t-_t<14) return; if(t-_t>42&&t-_t<200) _lang++; if(++_nr>=120){ if(_lang>70&&!FX.schlecht) FX.schlecht=1; _nr=0; _lang=0; } _t=t; takt(dt); }
 function takt(dt){ ZEIT+=dt; if(FX.blitz>0) FX.blitz=Math.max(0,FX.blitz-dt*1.9); blendeTick(dt); bannerTick(dt); teilTick(dt); if(SZ){ SZ.tick(dt); FX.licht.length=0; SZ.mal(dt); } bannerMal(lg); zeigen(); }
-function los(){ document.body.classList.add("ed"+ED); document.body.classList.toggle("ruhig",!!EINST.ruhig); document.body.classList.toggle("gross",!!EINST.gross); document.body.classList.toggle("stumm",!STIMME); initBild(); eingaben(); $("hmenu").onclick=()=>menue(); $("hbuch").onclick=()=>{ if(!imDialog()) album(); }; $("hei").onclick=()=>{ if(!imDialog()) nestSchirm(); }; $("hmenu").append(ik("menu")); $("hbuch").append(ik("buch")); $("hziel").onclick=()=>{ if(!imDialog()&&S.fl.intro) sag("linie",[ziel().lang]); }; titel(); requestAnimationFrame(bildFolge); }
+function los(){ document.body.classList.add("ed"+ED); document.body.classList.toggle("ruhig",!!EINST.ruhig); document.body.classList.toggle("gross",!!EINST.gross); document.body.classList.toggle("stumm",!STIMME); $("hmenu").onclick=()=>menue(); $("hbuch").onclick=()=>{ if(!imDialog()) album(); }; $("hei").onclick=()=>{ if(!imDialog()) nestSchirm(); }; $("hmenu").append(ik("menu")); $("hbuch").append(ik("buch")); $("hziel").onclick=()=>{ if(!imDialog()&&S.fl.intro) sag("linie",[ziel().lang]); }; titel(); /* erst die Knöpfe zeigen, dann Shader und Bild vorbereiten */ requestAnimationFrame(()=>setTimeout(()=>{ initBild(); eingaben(); /* Titelfiguren einzeln zeichnen, damit Antippen sofort wirkt */ const L=[()=>DING.turm(),()=>DING.zugwagen(),...[0,10,20,30,6,25].map(i=>()=>wesen(i,0,32,false))]; const w=()=>{ const f=L.shift(); if(!f||!TITEL.z&&SZ!==TITEL) return requestAnimationFrame(bildFolge); f(); setTimeout(w); }; w(); })); }
 los();
 if(/test/.test(location.hash)) window.U0={get S(){return S;},set S(v){S=v;},get W(){return W;},get SZ(){return SZ;},get AUF(){return AUF;},get DLG(){return DLG;},get PLATZ(){return PLATZ;},set PLATZ(v){PLATZ=v;},FX,GL:()=>!!GL,takt,welt,titel,loese,aufgabe,passt,FAM,AUFTR,LINIEN,WESEN,sprich,fleck,signalProbe,stillstandProbe,miniStart,schluepfen,entwickle,album,nestSchirm,lehrkraft,tafel,netzplan,fahre,codeAus,codeEin,vorspann,neuerStand,aufnehmen,neuesEi,speichern,hud,ding,frei,weg,nachbarn,KARTEN,AREALE,start,aufbau,stimmung,bildSVG,fertig,plain,sicht,naechste,gemischt,neuesSpiel,ziel,avatarBauen,typen,EINST,VW:()=>[VW,VH,PXS],sperre:()=>SPERRE,imDialog};
 
+/* Vorhalten auf dem Gerät */ if("serviceWorker" in navigator) addEventListener("load",()=>setTimeout(()=>navigator.serviceWorker.register("../../sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage([location.href])).catch(()=>{}),1500));
 })();
 </script>
 </body></html>
